@@ -9,7 +9,7 @@ All of the trading pairs in www.fubt.top are supported.
 
 * <a href="">Request Process(Important)</a>
 
-* <a href="">API Reference</a>
+* <a href="https://github.com/fubt/API_Doc_en/wiki/API-Reference">API Reference</a>
 
 * <a href="">Demo</a>
 
