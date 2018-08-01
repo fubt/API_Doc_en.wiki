@@ -11,6 +11,6 @@ All of the trading pairs in www.fubt.top are supported.
 
 * <a href="https://github.com/fubt/API_Doc_en/wiki/API-Reference">API Reference</a>
 
-* <a href="">Error code</a>
+* <a href="https://github.com/fubt/API_Doc_en/wiki/Error-code">Error code</a>
 
 中文版 [click here](https://github.com/fubt/API/wiki)
