@@ -1,12 +1,12 @@
-#### symbol规则：基础币种+计价币种。如FUC/FBT，symbol为fuc_fbt；ETH/BTC， symbol为eth_btc。以此类推
+#### symbol rules：Base currency+Valuation currency。For example FUC/FBT，The symbol is fuc_fbt；ETH/BTC， The symbol is eth_btc。
 
-# 行情API
+# Market API
 
 #### GET /market/history/kline Get the K-line data
 
 #### Request parameters:
 
-name | must | type | describation | value
+name | must | type | describe | value
 ---|--- | --- | --- | ---
 symbol | true | String | Transaction pair | fuc_btc 
 period | true | Integer | K-line type, minute | 1,5,15,30,60,1440,10080
@@ -32,9 +32,9 @@ Explain of the Data：
 
 #### Request parameters:
 
-name | must | type | describation | value
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-symbol | true | String | 交易对 | fuc_btc 
+symbol | true | String | describe | fuc_btc 
 
 Response
 
@@ -53,88 +53,88 @@ Explain of the Data：
 ```
 #### GET /market/depth Get Data Of Market Depth 
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | Value
 ---|--- | --- | --- | ---
-symbol | true | String | 交易对 | fuc_btc 
+symbol | true | String | Transaction pair | fuc_btc 
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 
 ```
 "data": {
-    "buys": [			    //买
+    "buys": [			    //buy
       {
-        "amount": 362,		//成交量
-        "price": 0.2049,	//价格	
-        "id": 1			    //顺序排列
+        "amount": 362,		//volume
+        "price": 0.2049,	//price	
+        "id": 1			    //id
       }...
     ],
-    "sell": [			    //卖
+    "sell": [			    //sell
       {
-        "amount": 360,		//成交量
-        "price": 0.2,		//价格
-        "id": 1			    //顺序排列
+        "amount": 360,		//volume
+        "price": 0.2,		//price
+        "id": 1			    //id
       }...
     ]
   }
 ```
-#### GET /market/history/trade 批量获取最近的交易记录
+#### GET /market/history/trade    Batch acquisition of recent transaction records
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-symbol | true | String | 交易对 | fuc_btc 
-size | false | Integer | 大小 |
+symbol | true | String | Transaction pair | fuc_btc 
+size | false | Integer | size |
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {
     "trades": [			
       {
-        "amount": 6.6895,	//成交量	
-        "price": 0.3,		//价格	
-        "id": 1,			//排序id
-        "time": "14:54:30",	//时间	
-        "en_type": "bid",	//成交方向bid为买入，ask为卖出	
-        "type": "买入"		//买入或卖出
+        "amount": 6.6895,	//volume
+        "price": 0.3,		//price	
+        "id": 1,			//id
+        "time": "14:54:30",	//time	
+        "en_type": "bid",	//buy	
+        "type": "买入"		//bid or ask
       }...
     ]
   }
 ```
-# 公共API
+# Public API
 
-#### GET /v1/common/symbols 查询支持的所有交易对
+#### GET /v1/common/symbols      All transaction pairs supported by the query
 
-#### 请求参数:(无)
+#### Request parameters:(null)
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {		
     {
-      "symbol" : "FUC_FBT",		//交易对	
-      "base-currency" : "FUC" ,		//基础币种	
-      "quote-currency" : "FBT"		//计价币种
+      "symbol" : "FUC_FBT",		//Transaction pair	
+      "base-currency" : "FUC" ,		//Base currency	
+      "quote-currency" : "FBT"		//Quote currency
     }...
   }
 ```
-#### GET /v1/common/currencys 查询支持的所有币种
+#### GET /v1/common/currencys          All currencies supported by the query
 
-#### 请求参数:(无)
+#### Request parameters:(null)
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {		
@@ -145,149 +145,149 @@ Data说明：
     ]
   }
 ```
-#### GET /v1/account/accounts 查询当前用户的账户
+#### GET /v1/account/accounts        Query the current user's account
 
-#### 请求参数:(无)
+#### Request parameters:(null)
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {		
-    "id"：81541，		//用户id
-    "state":"正常" 		//用户状态
+    "id"：81541，		//id
+    "state":"正常" 		//state
  }
 ```
-#### GET /v1/account/accounts/balance 查询指定账户的余额
+#### GET /v1/account/accounts/balance          Inquire the balance of the specified account
 
-#### 请求参数:(无)
+#### Request parameters:(null)
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": [	
     {
-        "trade"：134.6499，	//可用
-        "frozen": 20.604, 		//冻结
-        "currency": "FBT"		//币种
+        "trade"：134.6499，	        //Available
+        "frozen": 20.604, 		//Frozen
+        "currency": "FBT"		//Currency
     }...
 ]
 ```
-#### POST /v1/order/orders/place 下单
+#### POST /v1/order/orders/place         Place an order
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-symbol | true | String | 交易对 | fuc_btc 
-tradeAmount | true | String | 数量 |
-tradePrice | true | String | 单价 |
-source | true | String | 订单来源 | api
-type | true | String | 类型 | buy,sell
+symbol | true | String | Transaction pair | fuc_btc 
+tradeAmount | true | String | amount |
+tradePrice | true | String | price |
+source | true | String | source | api
+type | true | String | type | buy,sell
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
-"data": 346326		//订单id
+"data": 346326		//id
 
-#### POST /v1/order/orders/submitcancel 申请撤销一个订单请求
+#### POST /v1/order/orders/submitcancel          Application for revocation of an order request
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-id | true | String | 订单id |
+id | true | String | Order id |
 
-响应参数
+Response
 
 "msg":"成功"
 
-#### GET /v1/order/orders 查询某个订单详情
+#### GET /v1/order/orders               Inquire for details of an order
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-id | true | String | 订单id |
+id | true | String | order id |
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {
-    "symbol"："FUC_FBT"，		//交易对
-    "amount": 101.0000000, 	    //数量
-    "fieldFees": 0.0000,		//手续费
-    "source": "API",			//来源
-    "type": "已撤销",		    //未成交,部分成交,完全成交,撤单处理中,已撤销
-    "finishedAt": 0,			//最后成交时间
-    "createdAt": 1523502075000,	//订单创建时间
-    "canceledAt": 1523503343000,//订单撤销时间
-    "price": 0.2060000,		    //订单价格
-    "fieldCashAmount": 0E-10,	//已成交总金额
-    "fieldAmount": 0E-10,		//已成交数量
-    "id": 346326,			    //订单id
-    "state": "买单"			
+    "symbol"："FUC_FBT"，		//Transaction pair
+    "amount": 101.0000000, 	        //Amount
+    "fieldFees": 0.0000,		//Fee
+    "source": "API",			//Source
+    "type": "已撤销",		        //Not deal,part dell,complete dell,handling the withdrawal,withdrawal
+    "finishedAt": 0,			//The final transaction time
+    "createdAt": 1523502075000,	        //Order creation time
+    "canceledAt": 1523503343000,        //Order revocation time
+    "price": 0.2060000,		        //Order price
+    "fieldCashAmount": 0E-10,	        //Total amount of transaction
+    "fieldAmount": 0E-10,		//Number of transactionsNumber of transactions
+    "id": 346326,			//Order ID
+    "state": "买单"			//State
 }
 ```
-#### GET /v1/order/orders/matchresults 查询某个订单的成交明细
+#### GET /v1/order/orders/matchresults       Inquire the details of an order
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-id | true | String | 订单id |
+id | true | String | Orde id |
 
-响应参数
+Response
 
-Data说明：
+Explain of the Data：
 
 ```
 "data": {
-    "createdAt"："2018-01-18 09:55:52"，    //成交时间
-    "symbol": "FUC_FBT", 		    	    //交易对
-    "orderId": 236304,		        	    //订单id
-    "price": 0.2070000,		            	//成交价格
-    "id": 44033,			              	//订单成交记录id
-    "type": "买单",			            	//类型
-    "filledAmount": 100.0000000,	    	//成交数量
-    "matchId": "235466"			            //撮合id		
+    "createdAt"："2018-01-18 09:55:52"，            //Transaction time
+    "symbol": "FUC_FBT", 		    	    //Transaction pair
+    "orderId": 236304,		        	    //Order id
+    "price": 0.2070000,		            	    //Transaction price
+    "id": 44033,			            //Order transaction record ID
+    "type": "买单",			            //Type 
+    "filledAmount": 100.0000000,	    	    //Number of transactions
+    "matchId": "235466"			            //Match Id	
 }
 ```
-#### GET /v1/order/orders/entrust 查询当前委托、历史委托
+#### GET /v1/order/orders/entrust                Query the current delegate and historical delegate
 
-#### 请求参数:
+#### Request parameters:
 
-参数名称 | 是否必须 | 类型 | 描述 | 取值
+name | must | type | describe | value
 ---|--- | --- | --- | ---
-symbol | true | String | 交易对 | fuc_fbt
-type | true | String | 类型 | entruts:当前委托,historyEntruts:历史委托
-size | false | String | 大小 |
+symbol | true | String | Transaction pair | fuc_fbt
+type | true | String | type | entruts:Current entrustment,historyEntruts:HistoryEntruts
+size | false | String | size |
 
-响应参数
+Response
 
-Data说明
+Explain of the Data：
 
 ```
 "data": [
 {
-	"createdAt"：1523356243000,		//成交时间
-	"symbol": "FUC_FBT", 			//交易对
-	"amount": 100.0000000000,		//订单数量
-	"canceledAt": 0,				//订单撤销时间
-	"fieldFees": 0E-10,				//已成交手续费
-	"price": 0.2059000000,			//订单价格
-	"fieldCashAmount": 0E-10,		//已成交总金额
-	"fieldAmount": 0E-10,			//已成交数量	
-	"id": 346305,				    //id
-	"source": "WEB",				//来源
-	"state": "未成交",				//状态
-	"type": "卖单"				//类型
+	"createdAt"：1523356243000,		//Transaction time
+	"symbol": "FUC_FBT", 			//Transaction pair
+	"amount": 100.0000000000,		//Order quantity
+	"canceledAt": 0,		        //Order revocation time
+	"fieldFees": 0E-10,			//Transaction fee
+	"price": 0.2059000000,			//Price
+	"fieldCashAmount": 0E-10,		//Amount
+	"fieldAmount": 0E-10,			//Number of transactions
+	"id": 346305,				//id
+	"source": "WEB",				//source
+	"state": "未成交",				//state
+	"type": "卖单"				//type
 }...	
 ]
 ```
