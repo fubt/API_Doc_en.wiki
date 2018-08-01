@@ -1,7 +1,7 @@
-## 错误码
+## Error code
 
-200：访问成功!
+200：Success!
 
-300：访问失败!
+300：Access failure!
 
-401：签名验证失败！
+401：Signature verification failed!
