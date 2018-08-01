@@ -7,10 +7,10 @@ All of the trading pairs in www.fubt.top are supported.
 
 * <a href="https://github.com/fubt/API_Doc_en/wiki/Signing-API">Signing API Requests(Important)</a>
 
-* <a href="">Request Process(Important)</a>
+* <a href="https://github.com/fubt/API_Doc_en/wiki/Signing-API-Requests">Request Process(Important)</a>
 
 * <a href="https://github.com/fubt/API_Doc_en/wiki/API-Reference">API Reference</a>
 
 * <a href="https://github.com/fubt/API_Doc_en/wiki/Error-code">Error code</a>
 
-中文版 [click here](https://github.com/fubt/API/wiki)
+Chinese [click here](https://github.com/fubt/API/wiki)
