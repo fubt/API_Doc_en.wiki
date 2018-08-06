@@ -51,6 +51,28 @@ Explain of the Data：
 　　　　}
 ]
 ```
+#### GET /market/tickers(All symbols)              //Coming soon
+
+#### Request parameters:
+
+null 
+
+Response
+
+Explain of the Data：
+
+```
+"data":[
+　　　	{
+           "symbol":"FUC_FBT"                         //Transaction pair
+　　　　　　"total": 9318262.3125,		      //volume
+　　　　　　"price":0.3,				      //Latest transaction price
+　　　　　　"buy":0.2049,			      //Buy 1 price
+　　　　　　"sell":0.27,				      //Sell 1 price
+　　　　　　"rose":34.6499102,			      //Rise and fall ratio
+　　　　}
+]
+```
 #### GET /market/depth Get Data Of Market Depth 
 
 #### Request parameters:
