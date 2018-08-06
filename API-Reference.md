@@ -51,7 +51,7 @@ Explain of the Data：
 　　　　}
 ]
 ```
-#### GET /market/tickers(All symbols)                             //Coming soon
+#### GET /market/tickers(All symbols) ------------>Coming soon                
 
 #### Request parameters:
 
